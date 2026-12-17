@@ -9,14 +9,11 @@ export default function Navbar() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const on = () => {
-      setScrolled(window.scrollY > 8);
-      if (window.innerWidth < 768 && open) setOpen(false);
-    };
+    const on = () => setScrolled(window.scrollY > 8);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, [open]);
+  }, []);
 
   const isActive = (to) => {
     const [p, h] = to.split("#");
