@@ -17,8 +17,8 @@ export const navLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/#services", label: "Services" },
-  { to: "/#clients", label: "Clients" },
-  { to: "/contact", label: "Contact" },
+  // { to: "/#clients", label: "Clients" },
+  // { to: "/contact", label: "Contact" },
 ];
 
 /* ---------- CONTACT ---------- */

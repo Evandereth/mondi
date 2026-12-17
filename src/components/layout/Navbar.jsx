@@ -9,13 +9,14 @@ export default function Navbar() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    const on = () => {
+      setScrolled(window.scrollY > 8);
+      if (window.innerWidth < 768 && open) setOpen(false);
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
-
-  useEffect(() => setOpen(false), [pathname, hash]);
+  }, [open]);
 
   const isActive = (to) => {
     const [p, h] = to.split("#");
@@ -29,16 +30,23 @@ export default function Navbar() {
         scrolled ? "shadow-md" : ""
       }`}
     >
-      <Wrap className="flex h-[72px] items-center justify-between md:h-[84px]">
-        <Link to="/" aria-label="Mondi Nigeria Enterprises home">
-          <img src="/mondi-logo.svg" alt="Mondi Nigeria Enterprises" className="h-11 w-auto md:h-14" />
-        </Link>
+      <Wrap className="flex h-20 items-center justify-between md:h-23">
+        <Link to="/" aria-label="Mondi Nigeria Enterprises home" className="block shrink-0">
+  <img
+    src="/mondi-logo.svg"
+    alt="Mondi Nigeria Enterprises"
+    width="251"
+    height="89"
+    className="h-12 w-auto max-w-none shrink-0 object-contain md:h-16"
+  />
+</Link>
 
-        <ul className="hidden gap-8 text-[15px] font-semibold md:flex">
+        <ul className="hidden gap-10 text-lg font-semibold md:flex">
           {navLinks.map((l) => (
             <li key={l.label}>
               <Link
                 to={l.to}
+                onClick={() => setOpen(false)}
                 className={`transition-colors hover:text-brand ${isActive(l.to) ? "text-brand" : ""}`}
               >
                 {l.label}
@@ -49,13 +57,14 @@ export default function Navbar() {
 
         <Link
           to="/contact"
+          onClick={() => setOpen(false)}
           className="hidden rounded bg-brand px-6 py-3 text-[15px] font-bold text-white transition-colors hover:bg-brand-dark md:inline-block"
         >
-          Request a Quote
+          Contact Us
         </Link>
 
         <button
-          className="text-2xl md:hidden"
+          className="text-2xl md:hidden cursor-pointer"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -70,6 +79,7 @@ export default function Navbar() {
             <li key={l.label}>
               <Link
                 to={l.to}
+                onClick={() => setOpen(false)}
                 className={`block py-2 font-semibold ${isActive(l.to) ? "text-brand" : ""}`}
               >
                 {l.label}
@@ -77,8 +87,12 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <Link to="/contact" className="mt-2 block rounded bg-brand py-3 text-center font-bold text-white">
-              Request a Quote
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="mt-5 block rounded bg-brand py-3 text-center font-bold text-white"
+            >
+              Contact Us
             </Link>
           </li>
         </ul>

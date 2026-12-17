@@ -48,8 +48,8 @@ export function CountUp({ to, suffix = "", duration = 1400 }) {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVal(to);
-      return;
+      const frame = requestAnimationFrame(() => setVal(to));
+      return () => cancelAnimationFrame(frame);
     }
     const io = new IntersectionObserver(
       ([e]) => {

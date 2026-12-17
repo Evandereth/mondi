@@ -1,6 +1,8 @@
 import { useEffect } from "react";
-// import { Routes, Route, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
+
+// will Restore these imports when the corresponding files are created:
 // import Footer from "./components/layout/Footer";
 // import Home from "./pages/Home";
 // import About from "./pages/About";
@@ -26,14 +28,7 @@ export default function App() {
     <>
       <ScrollManager />
       <Navbar />
-      {/* <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </main>
-      <Footer /> */}
+      {/* Page routes and footer will be added when their files exist. */}
     </>
   );
 }
