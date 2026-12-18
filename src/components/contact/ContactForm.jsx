@@ -36,7 +36,7 @@ export default function ContactForm() {
   };
 
   return (
-    <Reveal>
+    <Reveal v="left">
       <form onSubmit={onSubmit} className="border-t-4 border-brand bg-white p-7 shadow-2xl md:p-11">
         <h2 className="mb-2 text-3xl font-extrabold">Send us a message</h2>
         <p className="mb-7 text-neutral-500">Fill in the form and we'll respond as soon as possible.</p>

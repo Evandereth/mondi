@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function Reveal({
   as: Tag = "div",
+  v = "up",
   delay = 0,
   className = "",
   children,
@@ -33,6 +34,7 @@ export default function Reveal({
   return (
     <Tag
       ref={ref}
+      data-v={v}
       style={{ "--d": `${delay}ms` }}
       className={`reveal ${shown ? "in" : ""} ${className}`}
       {...rest}

@@ -31,7 +31,7 @@ export default function Services() {
       <Wrap>
         <SectionHeading
           eyebrow="What We Do"
-          title="Capabilities built to deliver"
+          title="Our Core Services"
           aside="Practical expertise and dependable delivery for organizations across Nigeria."
         />
 

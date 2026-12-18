@@ -5,7 +5,7 @@ export default function ContactInfo() {
   return (
     <div className="flex flex-col gap-5">
       {contactInfo.map((c, i) => (
-        <Reveal key={c.label} delay={i * 100} className="flex items-start gap-4 bg-sand p-6">
+        <Reveal key={c.label} v="right" delay={i * 100} className="flex items-start gap-4 bg-sand p-6">
           <div className="cut grid h-12 w-12 flex-none place-items-center bg-brand font-extrabold text-white">
             {c.icon}
           </div>

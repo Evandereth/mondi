@@ -1,0 +1,17 @@
+# Mondi Nigeria Enterprises
+
+> Mondi Nigeria Enterprises is an indigenous Nigerian company established in 1992, serving corporate and government clients in oil and gas supply, construction, and procurement.
+
+## Website
+
+- [Home](https://mondienterprises.com/): Company overview and services
+- [About](https://mondienterprises.com/about): Company history and expertise
+- [Contact](https://mondienterprises.com/contact): Project and supply enquiries
+
+## Services
+
+- Oil and gas services: supply of AGO (diesel), PMS, and other refined petroleum products.
+- Construction: civil and building construction projects.
+- Procurement and supply: sourcing and delivery of materials, equipment, and general supplies.
+
+Services are offered across Nigeria. Refer to the website pages for current details.

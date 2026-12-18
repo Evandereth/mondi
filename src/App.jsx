@@ -5,6 +5,7 @@ import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Seo from "./components/Seo";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -31,9 +32,9 @@ export default function App() {
       <Navbar />
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
-          {/* <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} /> */}
+          <Route path="/" element={<><Seo page="home" /><Home /></>} />
+          {/* <Route path="/about" element={<><Seo page="about" /><About /></>} />
+          <Route path="/contact" element={<><Seo page="contact" /><Contact /></>} /> */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

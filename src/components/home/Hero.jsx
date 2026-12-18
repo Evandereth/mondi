@@ -10,7 +10,7 @@ export default function Hero() {
         <Reveal>
           <div className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-300">
             <span className="h-px w-8 bg-brand" aria-hidden="true" />
-            Mondi Nigeria Enterprises · Established 1992
+            Mondi Nigeria Enterprises · Since 1992
           </div>
         </Reveal>
         <Reveal delay={100}>
