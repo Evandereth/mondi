@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { navLinks } from "../../data/site";
 import Wrap from "../ui/Wrap";
 
 export default function Navbar() {
+  const navRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
@@ -12,8 +13,28 @@ export default function Navbar() {
     const on = () => setScrolled(window.scrollY > 8);
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnOutsideClick = (event) => {
+      if (!navRef.current?.contains(event.target)) setOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
 
   const isActive = (to) => {
     const [p, h] = to.split("#");
@@ -23,12 +44,13 @@ export default function Navbar() {
 
   return (
     <nav
+      ref={navRef}
       className={`sticky top-0 z-50 border-b border-neutral-200 bg-white transition-shadow duration-300 ${
         scrolled ? "shadow-md" : ""
       }`}
     >
       <Wrap className="flex h-20 items-center justify-between md:h-23">
-        <Link to="/" aria-label="Mondi Nigeria Enterprises home" className="block shrink-0">
+        <Link to="/" onClick={() => setOpen(false)} aria-label="Mondi Nigeria Enterprises home" className="block shrink-0">
   <img
     src="/mondi-logo.svg"
     alt="Mondi Nigeria Enterprises"
@@ -61,12 +83,20 @@ export default function Navbar() {
         </Link>
 
         <button
-          className="text-2xl md:hidden cursor-pointer"
+          className="grid h-10 w-10 cursor-pointer place-items-center md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={open}
         >
-          {open ? "✕" : "☰"}
+          {open ? (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          )}
         </button>
       </Wrap>
 

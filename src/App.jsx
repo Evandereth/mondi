@@ -1,24 +1,25 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
-
-// will Restore these imports when the corresponding files are created:
-// import Footer from "./components/layout/Footer";
-// import Home from "./pages/Home";
-// import About from "./pages/About";
-// import Contact from "./pages/Contact";
+import Footer from "./components/layout/Footer";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      const t = setTimeout(
-        () => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" }),
-        60
-      );
+      const t = setTimeout(() => {
+        try {
+          document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+        } catch {
+          // Ignore malformed or unsupported hash selectors.
+        }
+      }, 60);
       return () => clearTimeout(t);
     }
-    window.scrollTo(0, 0);
+    window.scrollTo?.(0, 0);
   }, [pathname, hash]);
   return null;
 }
@@ -28,7 +29,15 @@ export default function App() {
     <>
       <ScrollManager />
       <Navbar />
-      {/* Page routes and footer will be added when their files exist. */}
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {/* <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} /> */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      <Footer />
     </>
   );
 }

@@ -1,40 +1,30 @@
-/* ---------- IMAGES ----------
-   null  -> black background fallback
-   path  -> the <img> is rendered (put files in /public/images) */
 export const images = {
-  hero: null,                              // "/images/hero.jpg"
-  aboutHome: null,                         // "/images/about-home.jpg"
+  hero: null,
+  aboutHome: "/mondi-about-graphic.png",
   aboutProfile: "/mondi-about-graphic.png",
-  services: [null, null, null],            // one per service card
+  services: [null, null, null],
 };
 
-/* ---------- FORM / MAP ---------- */
-export const formEndpoint = "https://formspree.io/f/YOUR_FORM_ID";
-export const mapEmbedUrl = null; // paste the Google Maps embed URL here
+export const formEndpoint = null;
+export const mapEmbedUrl = null;
 
-/* ---------- NAV ---------- */
 export const navLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/#services", label: "Services" },
-  // { to: "/#clients", label: "Clients" },
-  // { to: "/contact", label: "Contact" },
 ];
 
-/* ---------- CONTACT ---------- */
 export const contactInfo = [
-  { icon: "◉", label: "Office Address", value: "[Office address, City, Nigeria]" },
-  { icon: "✆", label: "Phone", value: "[Phone number]" },
-  { icon: "✉", label: "Email", value: "[Email address]" },
-  { icon: "◷", label: "Working Hours", value: "[Mon – Fri, 8:00am – 5:00pm]" },
+  { icon: "01", label: "Service Coverage", value: "Projects and supplies delivered nationwide across Nigeria." },
+  { icon: "02", label: "Enquiries", value: "Use the contact form and our team will respond to your requirement." },
+  { icon: "03", label: "Working Hours", value: "Monday to Friday, 8:00am to 5:00pm." },
 ];
 
-/* ---------- HOME ---------- */
 export const stats = [
-  { n: 30, suffix: "+", label: "Years of experience" },
-  { n: 3, label: "Core business sectors" },
-  { text: "Nationwide", label: "Delivery network" },
-  { text: "Corporate", label: "& government clients" },
+  { icon: "experience", n: 30, suffix: "+", label: "Years of experience" },
+  { icon: "sectors", n: 3, label: "Core business sectors" },
+  { icon: "coverage", text: "Nationwide", label: "Delivery network" },
+  { icon: "clients", text: "Corporate", label: "and government clients" },
 ];
 
 export const services = [
@@ -64,7 +54,6 @@ export const whyMondi = [
 
 export const clients = ["NNPC", "Hitech Ltd", "Diamond Bank"];
 
-/* ---------- ABOUT ---------- */
 export const expertise = [
   { n: "01", title: "Oil & Gas Services", text: "Supply and distribution of AGO (Diesel), PMS and other refined products to industrial, corporate and government clients." },
   { n: "02", title: "Construction", text: "Civil and building construction projects, delivered on time and within budget." },
