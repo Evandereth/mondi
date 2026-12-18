@@ -17,8 +17,7 @@ export const navLinks = [
 export const contactInfo = [
   { icon: "01", label: "Service Coverage", value: "Projects and supplies delivered nationwide across Nigeria." },
   { icon: "02", label: "Enquiries", value: "Use the contact form and our team will respond to your requirement." },
-  { icon: "03", label: "Working Hours", value: "Monday to Friday, 8:00am to 5:00pm." },
-];
+  { icon: "03", label: "Phone", value: "+234 800 0000 000" },];
 
 export const stats = [
   { icon: "experience", n: 30, suffix: "+", label: "Years of experience" },
