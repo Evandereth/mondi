@@ -7,7 +7,7 @@ export default function DarkFeatures({ eyebrow, title, text, items, cta }) {
   return (
     <section className="bg-ink py-20 text-white md:py-28">
       <Wrap className="grid items-center gap-12 md:grid-cols-[.9fr_1.1fr] md:gap-20">
-        <Reveal v="left">
+        <Reveal>
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">{title}</h2>
           <p className="mb-8 text-neutral-400">{text}</p>

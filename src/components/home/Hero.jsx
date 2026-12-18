@@ -14,7 +14,7 @@ export default function Hero() {
           </div>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="mb-6 max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-tight md:text-7xl">
+          <h1 className="mb-6 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-7xl">
             Building Nigeria.
             <span className="block text-brand">Driving Industrial Growth.</span>
           </h1>

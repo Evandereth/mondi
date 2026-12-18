@@ -9,11 +9,11 @@ export default function AboutTeaser() {
   return (
     <section className="py-20 md:py-28">
       <Wrap className="grid items-center gap-10 md:grid-cols-2 md:gap-20">
-        <Reveal v="left">
+        <Reveal>
           <ImageBox src={images.aboutHome} alt="Mondi project site" className="h-72 md:h-138 rounded-4xl" />
         </Reveal>
 
-        <Reveal v="right">
+        <Reveal>
       
           <h2 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">
             Over Three Decades of Experience. A Legacy of Excellence.

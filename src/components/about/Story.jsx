@@ -8,7 +8,7 @@ export default function Story() {
   return (
     <section className="py-20 md:py-28">
       <Wrap className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
-        <Reveal v="left">
+        <Reveal>
           <Eyebrow>Who We Are</Eyebrow>
           <h2 className="mb-4 text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">
             Over three decades of delivering excellence.
@@ -24,7 +24,7 @@ export default function Story() {
           </p>
         </Reveal>
 
-        <Reveal v="right">
+        <Reveal>
           <ImageBox
             src={images.aboutProfile}
             alt="Mondi Nigeria Enterprises"

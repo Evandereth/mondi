@@ -30,16 +30,19 @@ export const stats = [
 export const services = [
   {
     n: "01",
+    icon: "energy",
     title: "Oil & Gas Services",
     text: "Supply and distribution of petroleum products, including AGO (Diesel), PMS, and other refined products to industrial, corporate, and government clients.",
   },
   {
     n: "02",
+    icon: "construction",
     title: "Construction",
     text: "Execution of civil and building construction projects, delivering quality infrastructure on time and within budget.",
   },
   {
     n: "03",
+    icon: "supply",
     title: "Procurement & Supply",
     text: "Sourcing and delivery of materials, equipment, and general supplies to major corporations and government agencies.",
   },
@@ -52,7 +55,12 @@ export const whyMondi = [
   { n: "03", title: "Quality & integrity", text: "Committed to quality and timely execution." },
 ];
 
-export const clients = ["NNPC", "Hitech Ltd", "Diamond Bank"];
+// Set logo to a public asset path to show an image instead of the client name.
+export const clients = [
+  { name: "NNPC", logo: null },
+  { name: "Hitech Ltd", logo: null },
+  { name: "Diamond Bank", logo: null },
+];
 
 export const expertise = [
   { n: "01", title: "Oil & Gas Services", text: "Supply and distribution of AGO (Diesel), PMS and other refined products to industrial, corporate and government clients." },
