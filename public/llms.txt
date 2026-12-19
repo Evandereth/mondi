@@ -6,6 +6,7 @@
 
 - [Home](https://mondienterprises.com/): Company overview and services
 - [About](https://mondienterprises.com/about): Company history and expertise
+- [Services](https://mondienterprises.com/services): Oil and gas, construction, and procurement services
 - [Contact](https://mondienterprises.com/contact): Project and supply enquiries
 
 ## Services
@@ -15,3 +16,9 @@
 - Procurement and supply: sourcing and delivery of materials, equipment, and general supplies.
 
 Services are offered across Nigeria. Refer to the website pages for current details.
+
+## Contact
+
+- Phone: +2341234567890
+- Email: admin@mondienterprises.com
+- Location: Lagos, Nigeria

@@ -22,6 +22,7 @@ export default function Footer() {
               <ul className="space-y-2.5">
                 <li><Link to="/" className="hover:text-white">Home</Link></li>
                 <li><Link to="/about" className="hover:text-white">About Us</Link></li>
+                <li><Link to="/services" className="hover:text-white">Services</Link></li>
                 <li><Link to="/#clients" className="hover:text-white">Our Clients</Link></li>
                 <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
               </ul>
@@ -39,8 +40,15 @@ export default function Footer() {
             <div>
               <h5 className={heading}>Contact</h5>
               <ul className="space-y-2.5">
-                {contactInfo.slice(0, 3).map((c) => (
-                  <li key={c.label}>{c.value}</li>
+                {contactInfo.map((c) => (
+                  <li key={c.label}>
+                    <span className="mb-0.5 block text-xs font-bold uppercase tracking-wider text-neutral-500">{c.label}</span>
+                    {c.href ? (
+                      <a href={c.href} className="break-words transition-colors hover:text-white">{c.value}</a>
+                    ) : (
+                      <span>{c.value}</span>
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>

@@ -1,3 +1,5 @@
+import { contactDetails } from "./site.js";
+
 export const SITE_URL = "https://mondienterprises.com";
 
 export const SEO_PAGES = {
@@ -13,6 +15,12 @@ export const SEO_PAGES = {
     description:
       "Learn about Mondi Nigeria Enterprises, an indigenous company established in 1992 with experience in oil and gas, construction, and procurement.",
   },
+  services: {
+    path: "/services",
+    title: "Mondi Nigeria Services | Oil & Gas, Construction & Procurement",
+    description:
+      "Explore Mondi Nigeria Enterprises' oil and gas supply, civil and building construction, and procurement services for organizations across Nigeria.",
+  },
   contact: {
     path: "/contact",
     title: "Contact Mondi Nigeria Enterprises | Nigeria",
@@ -20,6 +28,10 @@ export const SEO_PAGES = {
       "Contact Mondi Nigeria Enterprises about oil and gas supply, construction, or procurement requirements across Nigeria.",
   },
 };
+
+const [addressLocality, addressCountry] = contactDetails.location
+  .split(",")
+  .map((part) => part.trim());
 
 const organization = {
   "@type": "Organization",
@@ -29,6 +41,24 @@ const organization = {
   logo: `${SITE_URL}/mondi-logo.png`,
   description: SEO_PAGES.home.description,
   foundingDate: "1992",
+  telephone: contactDetails.phone,
+  email: contactDetails.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality,
+    addressCountry: {
+      "@type": "Country",
+      name: addressCountry,
+    },
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "business enquiries",
+    telephone: contactDetails.phone,
+    email: contactDetails.email,
+    availableLanguage: ["English"],
+    areaServed: "NG",
+  },
   areaServed: {
     "@type": "Country",
     name: "Nigeria",

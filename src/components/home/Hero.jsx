@@ -4,7 +4,15 @@ import Reveal from "../ui/Reveal";
 
 export default function Hero() {
   return (
-    <header className="relative overflow-hidden bg-gradient-to-br from-ink via-ink to-[#24211f] text-white">
+    <header className="relative isolate overflow-hidden bg-ink text-white">
+      <img
+        src="/services/crd.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/80 to-ink/65" aria-hidden="true" />
       <div className="absolute inset-y-0 left-0 w-1 bg-brand" aria-hidden="true" />
       <Wrap className="relative pb-32 pt-20 md:pb-36 md:pt-28">
         <Reveal>
@@ -27,7 +35,7 @@ export default function Hero() {
         </Reveal>
         <Reveal delay={300}>
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Link to="/#services" className="rounded bg-brand px-7 py-3.5 text-center font-bold transition-colors hover:bg-brand-dark">
+            <Link to="/services" className="rounded bg-brand px-7 py-3.5 text-center font-bold transition-colors hover:bg-brand-dark">
               Explore Our Services
             </Link>
             <Link to="/contact" className="rounded border-2 border-white px-7 py-3 text-center font-bold transition-colors hover:bg-white hover:text-ink">

@@ -5,6 +5,7 @@ import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Services from "./pages/Services";
 import Seo from "./components/Seo";
 
 function ScrollManager() {
@@ -33,8 +34,9 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<><Seo page="home" /><Home /></>} />
-          {/* <Route path="/about" element={<><Seo page="about" /><About /></>} />
-          <Route path="/contact" element={<><Seo page="contact" /><Contact /></>} /> */}
+          <Route path="/about" element={<><Seo page="about" /><About /></>} />
+          <Route path="/services" element={<><Seo page="services" /><Services /></>} />
+          <Route path="/contact" element={<><Seo page="contact" /><Contact /></>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

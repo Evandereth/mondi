@@ -9,9 +9,20 @@ export default function ContactInfo() {
           <div className="cut grid h-12 w-12 flex-none place-items-center bg-brand font-extrabold text-white">
             {c.icon}
           </div>
-          <div>
+          <div className="min-w-0">
             <h4 className="mb-1 font-bold">{c.label}</h4>
-            <span className="text-neutral-600">{c.value}</span>
+            {c.href ? (
+              <a
+                href={c.href}
+                className={`text-neutral-600 transition-colors hover:text-brand ${
+                  c.href.startsWith("mailto:") ? "break-all" : ""
+                }`}
+              >
+                {c.value}
+              </a>
+            ) : (
+              <span className="text-neutral-600">{c.value}</span>
+            )}
           </div>
         </Reveal>
       ))}

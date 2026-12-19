@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import Wrap from "../ui/Wrap";
-import Eyebrow from "../ui/Eyebrow";
 import Reveal from "../ui/Reveal";
 import ImageBox from "../ui/ImageBox";
 import { images } from "../../data/site";

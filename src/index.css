@@ -13,7 +13,7 @@ body { font-family: var(--font-sans); }
 
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
 
-html { scroll-padding-top: 90px; }
+html { scroll-padding-top: 90px; overflow-x: clip; }
 
 .cut { clip-path: polygon(0 0, 100% 0, 100% 100%, 18% 100%, 0 82%); }
 
@@ -78,5 +78,12 @@ html { scroll-padding-top: 90px; }
 
   .client-marquee__group[aria-hidden="true"] {
     display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .reveal[data-v="left"],
+  .reveal[data-v="right"] {
+    transform: translateY(28px);
   }
 }
