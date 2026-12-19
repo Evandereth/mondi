@@ -21,10 +21,10 @@ export default function Services() {
           <Reveal>
             <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.2em] text-brand">Our Services</p>
             <h1 className="mb-6 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">
-              Oil &amp; Gas, Construction &amp; Procurement Services
+              Our Business. Our Expertise.
             </h1>
             <p className="max-w-2xl text-lg leading-relaxed text-neutral-300">
-              Mondi Nigeria Enterprises delivers oil and gas supply, construction, and procurement services to corporate, industrial, and government organizations across Nigeria.
+              We understand that every client, project, and business requirement is different. That's why our approach is centred on understanding expectations, identifying the right solutions, and maintaining a commitment to quality throughout the process.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
